@@ -1,261 +1,620 @@
-    <meta charset="UTF-8">
-    <meta name="description"
-        content="Naveen Kumar Vanama | Software Engineer | Python Developer | Full-Stack Developer specializing in Django, React, and AI-integrated systems.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="style.css">
-    <title>Naveen Kumar Vanama | Software Engineer</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naveen Kumar Vanama | Python Full-Stack Developer</title>
+<meta name="description" content="Naveen Kumar Vanama, Python full-stack developer in Hyderabad. Django, Django REST Framework, MySQL and React.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F5EFE3;
+  --paper:#FBF8F2;
+  --sand:#E6DDCC;
+  --sand-2:#D9CEBA;
+  --ink:#171717;
+  --ink-2:#222120;
+  --ink-line:#34322F;
+  --text:#242424;
+  --muted:#77716A;
+  --tomato:#E34B3B;
+  --display:"Bricolage Grotesque","Geist",system-ui,sans-serif;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);color:var(--text);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--tomato);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;pointer-events:auto;
+  transition:background .3s,box-shadow .3s,border-color .3s;border-radius:999px;border:1px solid transparent;padding:0 10px 0 26px}
+.nav.scrolled .wrap{background:rgba(251,248,242,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--sand);box-shadow:0 10px 30px -18px rgba(60,45,20,.35)}
+.brand{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.brand span{color:var(--tomato)}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:15px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:15px;font-weight:500;
+  padding:13px 24px;border-radius:999px;cursor:pointer;border:1px solid transparent;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.btn-brass{background:var(--ink);color:var(--cream)}
+.btn-brass:hover{background:#000;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--sand-2);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.nav .btn{padding:10px 20px;font-size:14px;background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;width:44px;height:44px}
+.menu-btn span{display:block;width:22px;height:1.5px;background:currentColor;margin:5px auto;transition:transform .25s}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 70px;position:relative}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(var(--sand-2) 1px,transparent 1px);background-size:26px 26px;
+  mask-image:radial-gradient(ellipse 60% 70% at 72% 45%,#000 10%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 45%,#000 10%,transparent 70%);
+  opacity:.7;
+}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center;width:100%}
+.hero-intro{color:var(--muted);font-size:15px;margin-bottom:28px;display:inline-flex;align-items:center;gap:12px;
+  padding:6px 16px 6px 6px;border:1px solid var(--sand);border-radius:999px;background:var(--paper)}
+.hero-intro .dot{width:8px;height:8px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.14)}
+h1{
+  font-family:var(--display);font-weight:600;color:var(--ink);
+  font-size:clamp(44px,5.4vw,78px);line-height:.98;letter-spacing:-.045em;
+  max-width:15ch;
+}
+.hero-sub{color:var(--muted);font-size:18px;max-width:46ch;margin:28px 0 38px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* the 3D stack */
+.stage{position:relative;height:520px;perspective:1400px;display:flex;align-items:center;justify-content:center}
+.stack{position:relative;width:300px;height:200px;transform-style:preserve-3d;
+  transform:rotateX(58deg) rotateZ(-36deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.plane{
+  position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(150deg,#FFFDF9,#F3ECDF);
+  border:1px solid var(--sand-2);
+  box-shadow:0 34px 50px -24px rgba(80,58,25,.38);
+  transform-style:preserve-3d;transition:background .35s,border-color .35s,box-shadow .35s,color .35s;
+  padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);
+}
+.plane .p-name{font-family:var(--display);font-size:27px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.plane .p-role{font-size:13px;color:var(--muted);margin-top:4px}
+.plane .grid{
+  position:absolute;inset:14px;border-radius:10px;opacity:.8;
+  background-image:linear-gradient(var(--sand) 1px,transparent 1px),linear-gradient(90deg,var(--sand) 1px,transparent 1px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(150deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(150deg,#000,transparent 70%);
+}
+.plane.lit{background:linear-gradient(150deg,#262524,#141414);border-color:#000;color:var(--cream);box-shadow:0 40px 60px -22px rgba(23,23,23,.55)}
+.plane.lit .grid{opacity:.12}
+.plane.lit .p-role{color:var(--tomato)}
+.plane[data-i="0"]{transform:translateZ(225px)}
+.plane[data-i="1"]{transform:translateZ(150px)}
+.plane[data-i="2"]{transform:translateZ(75px)}
+.plane[data-i="3"]{transform:translateZ(0)}
+.packet{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--tomato);box-shadow:0 0 0 5px rgba(227,75,59,.18),0 0 22px 4px rgba(227,75,59,.45);
+  transform:translateZ(300px);opacity:0}
+.stage-caption{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted);min-height:22px}
+.stage-caption b{color:var(--ink);font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:300px 1fr;gap:40px;margin-bottom:60px;align-items:end}
+h2{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.04em}
+.sec-note{color:var(--muted);max-width:52ch}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+/* portrait: clean rounded frame, badge inside the photo */
+.portrait-wrap{position:relative;margin:0;align-self:start}
+.portrait{width:100%;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--paper);position:relative;
+  box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 40px 70px -34px rgba(60,42,18,.5),0 12px 24px -16px rgba(60,42,18,.3)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:46% 24%;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.portrait-wrap:hover .portrait img{transform:scale(1.025)}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(23,23,23,.07);
+  background:linear-gradient(180deg,transparent 62%,rgba(23,23,23,.42))}
+.open-badge{
+  position:absolute;left:18px;bottom:18px;z-index:2;
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(251,248,242,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--ink);font-size:14px;font-weight:500;
+  padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);
+}
+.open-badge .dot,.hero-intro .avatar .dot{width:8px;height:8px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.14)}
+.hero-intro .avatar{position:relative;flex:none;width:30px;height:30px}
+.hero-intro .avatar img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.hero-intro .avatar .dot{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border:2px solid var(--paper);box-shadow:none}
+.portrait .initials{position:absolute;inset:0;display:none;place-items:center;font-family:var(--display);font-weight:600;font-size:64px;letter-spacing:-.04em;color:var(--ink)}
+.portrait.noimg .initials{display:grid}
+.about-text p{font-size:22px;line-height:1.5;letter-spacing:-.01em;max-width:56ch;margin-bottom:22px;color:var(--ink)}
+.about-text p.muted{color:var(--muted);font-size:17px;line-height:1.65;letter-spacing:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.fact{padding:18px 20px;background:var(--paper);border:1px solid var(--sand);border-radius:16px}
+.fact dt{color:var(--muted);font-size:13px;margin-bottom:4px}
+.fact dd{font-size:16px;font-weight:500;color:var(--ink)}
+
+/* skills, as layers */
+.layers{border-top:1px solid var(--sand-2)}
+.layer{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:28px 0;border-bottom:1px solid var(--sand-2);align-items:baseline}
+.layer h3{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.03em;color:var(--ink)}
+.layer h3 small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:2px;font-weight:400;letter-spacing:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:15px;padding:7px 15px;border:1px solid var(--sand-2);border-radius:999px;background:var(--paper)}
+.tag.core{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+
+/* projects */
+.project{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center;padding:60px 0;border-top:1px solid var(--sand-2)}
+.project:last-child{border-bottom:1px solid var(--sand-2)}
+.p-meta{color:var(--muted);font-size:15px;margin-bottom:12px}
+.project h3{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(32px,3.4vw,46px);line-height:1;letter-spacing:-.04em;margin-bottom:18px}
+.project .desc{color:var(--muted);margin-bottom:22px;max-width:52ch}
+.project ul{list-style:none;margin-bottom:24px}
+.project li{padding:10px 0 10px 22px;position:relative;border-top:1px solid var(--sand);font-size:16px}
+.project li::before{content:"";position:absolute;left:2px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--tomato)}
+.stack-line{font-size:14px;color:var(--muted);margin-bottom:26px}
+.p-links{display:flex;gap:12px;flex-wrap:wrap}
+
+/* project visuals: dark panels */
+.visual{
+  background:var(--ink);color:var(--cream);border-radius:28px;
+  padding:36px;min-height:400px;display:flex;flex-direction:column;justify-content:center;gap:12px;
+  box-shadow:0 40px 80px -40px rgba(23,23,23,.6);
+}
+.visual-title{font-size:14px;color:#A39C92;margin-bottom:8px}
+.role-row{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;padding:16px 20px;border:1px solid var(--ink-line);border-radius:16px;background:var(--ink-2)}
+.role-row b{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.03em}
+.role-row span{font-size:14px;color:#A39C92}
+.role-row.admin{border-color:var(--tomato);background:rgba(227,75,59,.08)}
+.flow{display:flex;flex-direction:column}
+.flow-step{display:flex;align-items:center;gap:16px;padding:13px 0}
+.flow-step .node{flex:none;width:44px;height:44px;border-radius:13px;border:1px solid var(--ink-line);background:var(--ink-2);
+  display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:17px;color:#A39C92;position:relative}
+.flow-step:not(:last-child) .node::after{content:"";position:absolute;top:44px;left:50%;width:1px;height:26px;background:var(--ink-line)}
+.flow-step.ai .node{border-color:var(--tomato);color:#fff;background:var(--tomato)}
+.flow-step div b{display:block;font-weight:500;font-size:16px}
+.flow-step div span{font-size:14px;color:#A39C92}
+
+/* journey timeline */
+.timeline{position:relative;margin-left:300px;padding-left:40px;border-left:1px solid var(--sand-2)}
+.t-item{position:relative;padding:0 0 44px}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{content:"";position:absolute;left:-46px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--cream);border:1.5px solid var(--muted)}
+.t-item.key::before{background:var(--tomato);border-color:var(--tomato)}
+.t-date{font-size:14px;color:var(--muted);margin-bottom:2px}
+.t-item h3{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+.t-item p{color:var(--muted);font-size:16px;margin-top:4px}
+
+/* contact: one dark block */
+.contact{padding:40px 0 28px}
+.contact-card{background:var(--ink);color:var(--cream);border-radius:36px;padding:90px 70px 60px;position:relative;overflow:hidden}
+.contact-card::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(227,75,59,.35),transparent 65%);pointer-events:none}
+.contact h2{color:var(--cream);font-size:clamp(40px,6vw,88px);max-width:16ch;margin-bottom:44px;position:relative}
+.mail{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--display);font-weight:500;
+  font-size:clamp(22px,3vw,36px);letter-spacing:-.03em;border-bottom:1.5px solid var(--tomato);padding-bottom:6px;position:relative}
+.copy{font-family:var(--sans);font-size:14px;color:#A39C92;background:none;border:1px solid var(--ink-line);border-radius:999px;padding:6px 14px;cursor:pointer;letter-spacing:0;transition:color .2s,border-color .2s}
+.copy:hover{color:var(--cream);border-color:var(--cream)}
+.copy.done{color:#fff;border-color:var(--tomato);background:var(--tomato)}
+.contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:64px;position:relative}
+.c-link{padding:20px 22px;display:block;border:1px solid var(--ink-line);border-radius:18px;background:var(--ink-2);transition:border-color .2s}
+.c-link:hover{border-color:var(--tomato)}
+.c-link dt{font-size:14px;color:#A39C92;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.c-link dd{font-size:17px}
+.c-link svg{width:16px;height:16px;fill:currentColor}
+
+footer{padding:26px 0 34px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:400px}
+  .stack{width:250px;height:165px;transform:rotateX(54deg) rotateZ(-30deg)}
+  .plane .p-name{font-size:23px}
+  .stage-caption{bottom:6px}
+  .plane[data-i="0"]{transform:translateZ(180px)}
+  .plane[data-i="1"]{transform:translateZ(120px)}
+  .plane[data-i="2"]{transform:translateZ(60px)}
+  .sec-head,.about-grid,.layer{grid-template-columns:1fr;gap:18px}
+  .portrait-wrap{max-width:420px;margin-bottom:16px}
+  .facts{grid-template-columns:1fr 1fr}
+  .project{grid-template-columns:1fr;gap:36px}
+  .timeline{margin-left:6px}
+  .contact-links{grid-template-columns:1fr}
+  .contact-card{padding:64px 32px 40px;border-radius:28px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  section{padding:90px 0}
+  .nav{top:10px}
+  .nav .wrap{margin:0 12px;padding:0 6px 0 20px;background:rgba(251,248,242,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--sand)}
+  .menu-btn{display:block}
+  .nav-links{
+    position:fixed;top:82px;left:12px;right:12px;flex-direction:column;align-items:flex-start;gap:0;
+    background:var(--paper);border:1px solid var(--sand);border-radius:22px;padding:8px 22px 22px;
+    box-shadow:0 20px 40px -20px rgba(80,58,25,.4);
+    transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;
+  }
+  .nav-links a{padding:14px 0;width:100%;font-size:17px;border-bottom:1px solid var(--sand)}
+  .nav-links .btn{margin-top:16px;border-bottom:0;width:auto;padding:11px 20px}
+  .nav.open .nav-links{opacity:1;transform:none;visibility:visible}
+  .nav.open .menu-btn span:first-child{transform:translateY(3.25px) rotate(45deg)}
+  .nav.open .menu-btn span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+  .visual{padding:24px;min-height:0;border-radius:22px}
+  .role-row{grid-template-columns:1fr;gap:2px}
+  .about-text p{font-size:19px}
+  .hero{padding-top:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
 </head>
-
 <body>
-    <!-- Header -->
-    <header class="header">
-        <a href="#home" class="logo">Naveen<span>.V</span></a>
 
-        <div id="menu-icon"><i class='bx bx-menu'></i></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">Naveen<span>.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-ghost" href="Naveen_Kumar_Resume.pdf" download>Resume</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
 
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<main id="top">
 
-    <!-- Home Section -->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3>Hello, I'm</h3>
-            <h1>Naveen Kumar Vanama</h1>
-            <h3>I'm a <span class="multiple-text">Software Engineer</span></h3>
-            <p>
-                Detail-oriented Software Engineer with strong expertise in Python, Django, and full-stack development. Experienced in designing, developing, and optimizing scalable web applications and REST APIs.
-            </p>
-
-            <div class="social-media">
-                <a href="https://www.linkedin.com/in/naveen-kumar-vanama" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/Naveen-vanama" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-                <a href="mailto:naveen.vanama07@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
-                <a href="tel:+919701656886" aria-label="Phone"><i class='bx bx-phone'></i></a>
-            </div>
-
-            <a href="./Naveen_Kumar_Software_Engineer_Resume.pdf" download="Naveen_Kumar_Vanama_CV" class="btn">Download CV</a>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="hero-intro"><span class="avatar" aria-hidden="true"><img src="naveen-avatar.jpg" alt=""><span class="dot"></span></span>Naveen Kumar Vanama, Python full-stack developer in Hyderabad</p>
+        <h1>Building scalable web applications with Python &amp; modern technologies.</h1>
+        <p class="hero-sub">I design REST APIs and database-driven apps with Django, Django REST Framework and MySQL, and connect them to clean React.js interfaces.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-brass" href="#work">Explore my work</a>
+          <a class="btn btn-ghost" href="Naveen_Kumar_Resume.pdf" download>Download resume</a>
         </div>
+      </div>
 
-        <div class="home-img">
-            <img src="nav.1.jpg" alt="Naveen Kumar Vanama">
+      <div class="stage" id="stage" aria-label="Illustration of the layers I build: React.js interface, Django REST Framework API, Django ORM models, MySQL database">
+        <div class="stack" id="stack">
+          <div class="plane" data-i="3"><div class="grid"></div><div class="p-name">MySQL</div><div class="p-role">Data</div></div>
+          <div class="plane" data-i="2"><div class="grid"></div><div class="p-name">Django ORM</div><div class="p-role">Models</div></div>
+          <div class="plane" data-i="1"><div class="grid"></div><div class="p-name">Django REST</div><div class="p-role">API</div></div>
+          <div class="plane" data-i="0"><div class="grid"></div><div class="p-name">React.js</div><div class="p-role">Interface</div></div>
+          <div class="packet" id="packet"></div>
         </div>
-    </section>
+        <p class="stage-caption" id="caption" aria-live="off">The stack I build, end to end</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="about-img">
-            <img src="nav.1.jpg" alt="Naveen Kumar Vanama">
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <figure class="portrait-wrap">
+          <div class="portrait" id="portrait">
+            <img src="naveen.jpg" alt="Naveen Kumar Vanama" loading="lazy" width="1080" height="1920"
+                 onerror="this.remove();document.getElementById('portrait').classList.add('noimg')">
+            <span class="initials" aria-hidden="true">NV</span>
+          </div>
+          <figcaption class="open-badge"><span class="dot" aria-hidden="true"></span>Open to entry-level roles</figcaption>
+        </figure>
+        <div class="about-text">
+          <p>I’m a Python developer who likes the parts of an app most people never see: the data models, the API that serves them, and the rules that decide who can do what.</p>
+          <p class="muted">I finished my Master of Computer Applications in 2025. Since then I’ve built a role-based Learning Management System in Django and an AI-powered recruitment platform that uses Gemini LLM to analyse resumes. I care about clean code, clear database design and APIs that are easy for a frontend to use.</p>
+          <dl class="facts">
+            <div class="fact"><dt>Education</dt><dd>MCA, 2025</dd></div>
+            <div class="fact"><dt>Based in</dt><dd>Hyderabad</dd></div>
+            <div class="fact"><dt>Languages</dt><dd>English, Telugu</dd></div>
+            <div class="fact"><dt>Open to</dt><dd>Relocation &amp; shifts</dd></div>
+          </dl>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3>Building <span>Scalable Systems</span></h3>
-            <p>
-                I am a passionate Software Engineer focused on clean code, system design, and collaborative development. With a Master's in Computer Applications, I've built real-world systems ranging from AI-driven recruitment platforms to comprehensive Learning Management Systems. I thrive on solving complex problems and optimizing application performance.
-            </p>
-            <div class="education">
-                <div class="edu-item">
-                    <h4>Master of Computer Applications</h4>
-                    <p>DVR & DR. HS MIC College of Technology | 2023 - 2025</p>
-                    <span>GPA: 8.00</span>
-                </div>
-                <div class="edu-item">
-                    <h4>Bachelor of Science (MCCs)</h4>
-                    <p>SRR & CVR Govt. Degree College | 2018 - 2021</p>
-                    <span>Grade: 7.31</span>
-                </div>
-            </div>
-
-            <div class="additional-info">
-                <div class="info-item">
-                    <h4>Languages</h4>
-                    <p>English (Professional), Telugu (Native)</p>
-                </div>
-                <div class="info-item">
-                    <h4>Soft Skills</h4>
-                    <p>Problem Solving, Analytical Thinking, Team Collaboration, Adaptability</p>
-                </div>
-            </div>
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills</h2>
+        <p class="sec-note">Grouped the way an application is built, from what the user sees down to where the data lives.</p>
+      </div>
+      <div class="layers">
+        <div class="layer">
+          <h3>Frontend<small>What the user sees</small></h3>
+          <div class="tags"><span class="tag core">React.js</span><span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive design</span></div>
         </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <h2 class="heading">My <span>Services</span></h2>
-
-        <div class="services-container">
-            <div class="services-box">
-                <i class='bx bx-code-alt'></i>
-                <h3>Frontend Dev</h3>
-                <p>Creating responsive, high-performance user interfaces with modern CSS techniques and JavaScript frameworks.</p>
-            </div>
-
-            <div class="services-box">
-                <i class='bx bx-server'></i>
-                <h3>Backend Dev</h3>
-                <p>Developing secure and scalable server-side systems using Python, Django, and robust API architectures.</p>
-            </div>
-
-            <div class="services-box">
-                <i class='bx bx-brain'></i>
-                <h3>AI Integration</h3>
-                <p>Implementing intelligent features using Gemini LLM and other AI tools to enhance user experiences.</p>
-            </div>
+        <div class="layer">
+          <h3>Backend<small>APIs and business logic</small></h3>
+          <div class="tags"><span class="tag core">Python</span><span class="tag core">Django</span><span class="tag core">Django REST Framework</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">JSON</span><span class="tag">API integration</span></div>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <h2 class="heading">Technical <span>Skills</span></h2>
-
-        <div class="skills-container">
-            <div class="skill-box">
-                <div class="skill-info">
-                    <h3>Languages</h3>
-                </div>
-                <p>Python, JavaScript (ES6)</p>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-info">
-                    <h3>Frontend</h3>
-                </div>
-                <p>HTML5, CSS3, React.js, Responsive Design, Flexbox, CSS Grid</p>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-info">
-                    <h3>Backend</h3>
-                </div>
-                <p>Django, Flask, REST API Development, JSON, API Integration</p>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-info">
-                    <h3>Database</h3>
-                </div>
-                <p>MySQL, SQL</p>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-info">
-                    <h3>Tools</h3>
-                </div>
-                <p>Git, GitHub, VS Code, Postman</p>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-info">
-                    <h3>Concepts</h3>
-                </div>
-                <p>Data Structures, OOP, SDLC, Software Design Principles, Debugging</p>
-            </div>
+        <div class="layer">
+          <h3>Database<small>Where the data lives</small></h3>
+          <div class="tags"><span class="tag core">MySQL</span><span class="tag">SQL</span><span class="tag">Django ORM</span><span class="tag">Database design</span></div>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <h2 class="heading">Latest <span>Projects</span></h2>
-
-        <div class="projects-container">
-            <div class="project-box">
-                <div class="project-content">
-                    <h3>AI Recruitment Platform</h3>
-                    <p>A full-stack platform to automate candidate screening. Integrated Gemini LLM for intelligent resume analysis and candidate ranking. Implemented resume parsing to extract structured data.</p>
-                    <div class="tech-stack">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">Django</span>
-                        <span class="tech-badge">React.js</span>
-                        <span class="tech-badge">Gemini LLM</span>
-                        <span class="tech-badge">MySQL</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-box">
-                <div class="project-content">
-                    <h3>Learning Management System</h3>
-                    <p>Scalable role-based LMS supporting Admin, Instructor, and Student dashboards. Built REST-style backend with optimized database queries for performance. Includes analytics for student monitoring.</p>
-                    <div class="tech-stack">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">Django</span>
-                        <span class="tech-badge">MySQL</span>
-                        <span class="tech-badge">JavaScript</span>
-                    </div>
-                    <a href="https://github.com/Naveen-vanama/LMS-PORTAL" target="_blank" class="project-link">View Repository</a>
-                </div>
-            </div>
+        <div class="layer">
+          <h3>Security<small>Who can do what</small></h3>
+          <div class="tags"><span class="tag">JWT authentication</span><span class="tag">Session authentication</span><span class="tag">Role-based access control</span><span class="tag">CSRF protection</span></div>
         </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section class="certifications" id="certifications">
-        <h2 class="heading">My <span>Certifications</span></h2>
-        <div class="cert-container">
-            <div class="cert-box">
-                <i class='bx bx-award'></i>
-                <h3>NPTEL - The Joy of Computing Using Python</h3>
-                <p>Indian Institute of Technology (IIT) | Jul - Oct 2024</p>
-            </div>
-            <div class="cert-box">
-                <i class='bx bx-brain'></i>
-                <h3>Google AI & Machine Learning Workshop</h3>
-                <p>Oct - Dec 2024</p>
-            </div>
+        <div class="layer">
+          <h3>Tools &amp; concepts<small>How the work gets done</small></h3>
+          <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span><span class="tag">VS Code</span><span class="tag">OOP</span><span class="tag">Data structures &amp; algorithms</span><span class="tag">SDLC</span><span class="tag">Debugging</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me</span></h2>
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Selected work</h2>
+        <p class="sec-note">Two full applications, each built from the database up.</p>
+      </div>
 
-        <form action="#">
-            <div class="input-group">
-                <div class="input-box">
-                    <input type="text" placeholder="Full Name">
-                </div>
-                <div class="input-box">
-                    <input type="email" placeholder="Email Address">
-                </div>
-            </div>
-            <div class="input-group">
-                <div class="input-box">
-                    <input type="tel" placeholder="Phone Number">
-                </div>
-                <div class="input-box">
-                    <input type="text" placeholder="Subject">
-                </div>
-            </div>
-            <textarea placeholder="Your Message"></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-text">
-            <p>&copy; 2026 Naveen Kumar Vanama | All Rights Reserved.</p>
-            <p><i class='bx bx-envelope'></i> naveen.vanama07@gmail.com | <i class='bx bx-phone'></i> +91 9701656886</p>
+      <article class="project">
+        <div>
+          <p class="p-meta">Aug 2025 – Feb 2026</p>
+          <h3>Learning Management System</h3>
+          <p class="desc">A role-based platform where admins, instructors and students each get their own dashboard and only the actions their role allows.</p>
+          <ul>
+            <li>Course management, enrollment, batch allocation and attendance workflows</li>
+            <li>MySQL models with Django ORM and RESTful APIs for backend operations</li>
+            <li>Analytics dashboards and responsive interfaces</li>
+          </ul>
+          <p class="stack-line">Python, Django, MySQL, HTML, CSS, JavaScript</p>
+          <div class="p-links">
+            <a class="btn btn-ghost" href="https://github.com/Naveen-vanama/LMS-PORTAL" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
         </div>
-
-        <div class="social-media">
-            <a href="https://www.linkedin.com/in/naveen-kumar-vanama" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://github.com/Naveen-vanama" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+        <div class="visual tilt" aria-hidden="true">
+          <p class="visual-title">Three roles, one system</p>
+          <div class="role-row admin"><b>Admin</b><span>Courses, batches, users and analytics</span></div>
+          <div class="role-row"><b>Instructor</b><span>Attendance, resources and course content</span></div>
+          <div class="role-row"><b>Student</b><span>Enrolled courses, materials and progress</span></div>
         </div>
-    </footer>
+      </article>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <script src="script.js"></script>
+      <article class="project">
+        <div>
+          <p class="p-meta">Jan 2025 – May 2025, full-stack web application</p>
+          <h3>AI-Powered Recruitment System</h3>
+          <p class="desc">A recruitment platform that reads uploaded resumes, turns them into structured data and uses Gemini LLM to rank candidates.</p>
+          <ul>
+            <li>REST APIs in Django for candidate profiles and job applications</li>
+            <li>Resume parsing into structured candidate data</li>
+            <li>Gemini LLM integration for resume analysis and ranking</li>
+            <li>Responsive React.js frontend connected to the APIs</li>
+          </ul>
+          <p class="stack-line">Python, Django, React.js, MySQL, JavaScript, Gemini LLM</p>
+          <div class="p-links">
+            <!-- Add the repository link when it is public, e.g.
+            <a class="btn btn-ghost" href="https://github.com/Naveen-vanama/REPO-NAME" target="_blank" rel="noopener">View code on GitHub</a> -->
+            <a class="btn btn-ghost" href="https://github.com/Naveen-vanama" target="_blank" rel="noopener">See my GitHub</a>
+          </div>
+        </div>
+        <div class="visual tilt" aria-hidden="true">
+          <p class="visual-title">From resume to ranking</p>
+          <div class="flow">
+            <div class="flow-step"><span class="node">1</span><div><b>Upload</b><span>Candidate submits a resume</span></div></div>
+            <div class="flow-step"><span class="node">2</span><div><b>Parse</b><span>Skills, education and experience extracted</span></div></div>
+            <div class="flow-step ai"><span class="node">3</span><div><b>Analyse with Gemini</b><span>LLM compares the profile with the job</span></div></div>
+            <div class="flow-step"><span class="node">4</span><div><b>Rank</b><span>Recruiters see the best matches first</span></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Journey</h2>
+        <p class="sec-note">Education, certifications and projects, in order.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <p class="t-date">2018 – 2021</p>
+          <h3>Bachelor of Science (MCCs)</h3>
+          <p>SRR &amp; CVR Govt. Degree College (Autonomous), Vijayawada</p>
+        </div>
+        <div class="t-item key">
+          <p class="t-date">2023 – 2025</p>
+          <h3>Master of Computer Applications</h3>
+          <p>DVR &amp; Dr. HS MIC College of Technology, Kanchikacherla, CGPA 8.00</p>
+        </div>
+        <div class="t-item">
+          <p class="t-date">Jul – Oct 2024</p>
+          <h3>NPTEL: The Joy of Computing Using Python</h3>
+          <p>Course offered by IIT</p>
+        </div>
+        <div class="t-item">
+          <p class="t-date">Oct – Dec 2024</p>
+          <h3>Google AI &amp; Machine Learning Workshop</h3>
+        </div>
+        <div class="t-item key">
+          <p class="t-date">Jan – May 2025</p>
+          <h3>Built the AI-Powered Recruitment System</h3>
+          <p>Django, React.js and Gemini LLM</p>
+        </div>
+        <div class="t-item key">
+          <p class="t-date">Aug 2025 – Feb 2026</p>
+          <h3>Built the Learning Management System</h3>
+          <p>Role-based Django and MySQL platform</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+     <div class="contact-card">
+      <h2>Looking for a Python developer? Let’s talk.</h2>
+      <div class="mail">
+        <a href="mailto:vanamanaveenchinna@gmail.com">vanamanaveenchinna@gmail.com</a>
+        <button class="copy" id="copyBtn" type="button">Copy email</button>
+      </div>
+      <dl class="contact-links">
+        <a class="c-link" href="tel:+919701656886">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Phone</dt>
+          <dd>+91 97016 56886</dd>
+        </a>
+        <a class="c-link" href="https://www.linkedin.com/in/naveen-kumar-vanama" target="_blank" rel="noopener">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</dt>
+          <dd>naveen-kumar-vanama</dd>
+        </a>
+        <a class="c-link" href="https://github.com/Naveen-vanama" target="_blank" rel="noopener">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</dt>
+          <dd>Naveen-vanama</dd>
+        </a>
+      </dl>
+     </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Naveen Kumar Vanama</span>
+    <span>Hyderabad, Telangana, India</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* nav: background on scroll, mobile menu, active link */
+  var nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.querySelectorAll('#navLinks a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+  });
+  if ('IntersectionObserver' in window){
+    var links = {};
+    document.querySelectorAll('#navLinks a[href^="#"]').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && links[e.target.id]){
+          Object.values(links).forEach(function(l){ l.classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){ io.observe(s); });
+  }
+
+  /* copy email */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var email = 'vanamanaveenchinna@gmail.com';
+    function done(){ copyBtn.textContent = 'Copied'; copyBtn.classList.add('done');
+      setTimeout(function(){ copyBtn.textContent = 'Copy email'; copyBtn.classList.remove('done'); }, 2000); }
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(done, function(){ window.location.href = 'mailto:' + email; });
+    else window.location.href = 'mailto:' + email;
+  });
+
+  /* hero stack: mouse tilt */
+  var stage = document.getElementById('stage'), stack = document.getElementById('stack');
+  var baseX = 58, baseZ = -36, narrow = window.matchMedia('(max-width:960px)');
+  if (!reduce && window.matchMedia('(hover: hover)').matches){
+    window.addEventListener('mousemove', function(e){
+      var r = stage.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width/2)) / window.innerWidth;
+      var dy = (e.clientY - (r.top + r.height/2)) / window.innerHeight;
+      var bx = narrow.matches ? 54 : baseX, bz = narrow.matches ? -30 : baseZ;
+      stack.style.transform = 'rotateX(' + (bx - dy*14) + 'deg) rotateZ(' + (bz + dx*18) + 'deg)';
+    }, {passive:true});
+  }
+
+  /* hero stack: a request travels down the layers and the response comes back up */
+  var planes = {}; document.querySelectorAll('.plane').forEach(function(p){ planes[p.dataset.i] = p; });
+  var packet = document.getElementById('packet'), caption = document.getElementById('caption');
+  var small = window.matchMedia('(max-width:960px)');
+  function z(i){ var step = small.matches ? 60 : 75; return (3 - i) * step + 4; }
+  var steps = [
+    {i:0, text:'<b>React.js</b> sends a request'},
+    {i:1, text:'<b>Django REST Framework</b> checks the user and the role'},
+    {i:2, text:'<b>Django ORM</b> builds the query'},
+    {i:3, text:'<b>MySQL</b> returns the data'},
+    {i:2, text:'Models turn rows into objects'},
+    {i:1, text:'The API sends back clean JSON'},
+    {i:0, text:'<b>React.js</b> shows the result'}
+  ];
+  function light(i){ Object.keys(planes).forEach(function(k){ planes[k].classList.toggle('lit', +k === i); }); }
+  function run(){
+    var k = 0;
+    packet.style.transition = 'none'; packet.style.opacity = '1';
+    packet.style.transform = 'translateZ(' + (z(0) + 70) + 'px)';
+    function next(){
+      if (k >= steps.length){
+        light(-1); packet.style.opacity = '0';
+        caption.innerHTML = 'The stack I build, end to end';
+        setTimeout(run, 5200); return;
+      }
+      var s = steps[k++];
+      packet.style.transition = 'transform .75s cubic-bezier(.5,0,.2,1), opacity .4s';
+      packet.style.transform = 'translateZ(' + z(s.i) + 'px)';
+      setTimeout(function(){ light(s.i); caption.innerHTML = s.text; }, 380);
+      setTimeout(next, 1250);
+    }
+    setTimeout(next, 60);
+  }
+  if (!reduce) setTimeout(run, 900);
+
+  /* project visuals: gentle tilt that follows the pointer */
+  if (!reduce && window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.tilt').forEach(function(el){
+      el.style.transition = 'transform .4s cubic-bezier(.2,.7,.2,1)';
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(900px) rotateY(' + (x*6) + 'deg) rotateX(' + (-y*6) + 'deg)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
+})();
+</script>
 </body>
-
 </html>
